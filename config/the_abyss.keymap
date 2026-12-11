@@ -1,20 +1,32 @@
 // vim: set ft=dts:
+// The Abyss keymap — translated from ZSA Voyager layout "codingmac" (34Ygw/EemjKQ)
+// Voyager source: ~/Downloads/zsa_voyager_34Ygw_EemjKQ_codingmac_source/
+//
+// Base alpha layout = Norman. Layers mirror the Voyager layer indices 0-9.
+// Layer 10 (mouse) is folded into NAV (layer 4) — its only unique key was
+// middle-click, now on the right outer thumb.
+//
+// Physical note: the Voyager uses 6 columns x 4 rows + 2 thumbs per half; this
+// layout only binds the inner 5 columns + 3 rows, so the Abyss (3x5 + 3 thumbs)
+// maps 1:1. The Voyager's 3rd thumb does not exist, so Abyss outer thumbs (30,
+// 35) are &none except where noted.
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/mouse.h>
 #include <dt-bindings/zmk/outputs.h>
 
-#define BAS 0
-#define GA1 1
-#define GA2 2
-#define GA3 3
-#define NUM 4
-#define FUN 5
-#define SYM 6
-#define NAV 7
-#define SCNSHT  LG(LS(S))
-#define TSK_MGR LC(LS(ESC))
+#define BAS 0  // base — Norman
+#define B1  1  // base variant 1 (desktop / input-source / layers 5 & 9)
+#define B2  2  // base variant 2 (layers 6 & 7)
+#define SYM 3  // symbols / punctuation
+#define NAV 4  // navigation / mouse / window management
+#define EDT 5  // edit (undo / cut / copy / paste + arrows)
+#define B3  6  // base variant 3 (mission control / RAlt arrows / AltTab)
+#define NUM 7  // numbers
+#define SET 8  // settings / media / bluetooth
+#define GAM 9  // gaming (left-hand QWERTY)
 
 / {
     keymap {
@@ -22,57 +34,108 @@
 
         base_layer {
             label = "BAS";
+//           0  1  2  3  4         5  6  7  8  9
+//         L1 L2 L3 L4 L5        R0 R1 R2 R3 R4
             bindings = <
-&mt TAB Q    &kp W           &mt LG(SPACE) D  &kp F                  &kp K               &kp J                        &kp U        &kp R      &kp L    &mt LS(TAB) TAB
-&kp A        &lt 2 S         &kp E            &lt 4 T                &kp G               &kp Y                        &lt 1 N      &kp I      &kp O    &kp H
-&mt LCTRL Z  &mt LEFT_ALT X  &kp C            &kp V                  &mt LEFT_GUI B      &kp P                        &kp M        &kp COMMA  &kp DOT  &mt SLASH SQT
-                             &none            &mt LEFT_SHIFT ESCAPE  &mt LEFT_GUI ENTER  &mt LA(BACKSPACE) BACKSPACE  &lt 3 SPACE  &none
+&kp Q   &kp W   &mt LG(SPACE) D   &kp F   &kp K            &kp J   &kp U   &kp R   &mt LGUI L   &mt LS(TAB) TAB
+&kp A   &lt 8 S   &kp E   &lt 4 T   &kp G                 &kp Y   &lt 7 N   &kp I   &kp O   &kp H
+&mt LCTRL Z   &mt LALT X   &kp C   &mt LG(LS(V)) V   &mt LGUI B   &kp P   &kp M   &kp COMMA   &kp DOT   &mt SLASH SQT
+                        &none   &mt LSHIFT ESCAPE   &mt LGUI ENTER      &mt LA(BACKSPACE) BACKSPACE   &lt 3 SPACE   &none
             >;
         };
 
-        number_layer {
-            label = "NUM";
+        b1_layer {
+            label = "B1";
             bindings = <
-&kp COMMA         &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp SLASH   &kp KP_PLUS  &none   &kp NON_US_BACKSLASH  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
-&kp COLON         &kp NUMBER_4  &kp N5        &kp NUMBER_6  &kp PERIOD  &none        &none   &kp PLUS              &kp ASTERISK          &kp MINUS
-&kp LEFT_CONTROL  &kp N7        &kp N8        &kp N9        &kp N0      &kp MINUS    &kp N1  &kp N2                &kp N3                &kp EQUAL
-                                &tg_game      &kp DEL       &sl 2       &sl 3        &kp N0  &trans
+&trans   &trans   &mt LC(SPACE) D   &trans   &trans         &trans   &trans   &trans   &trans   &trans
+&trans   &trans   &trans   &lt 5 T   &trans                &trans   &trans   &trans   &trans   &trans
+&trans   &trans   &trans   &trans   &lt 9 B                &trans   &trans   &trans   &trans   &trans
+                        &none   &mt LSHIFT ESCAPE   &mt LCTRL ENTER      &mt LC(BACKSPACE) BACKSPACE   &lt 3 SPACE   &none
             >;
         };
 
-        function_layer {
-            label = "FUN";
+        b2_layer {
+            label = "B2";
             bindings = <
-&bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_CLR  &out OUT_TOG  &kp C_MUTE  &kp PSCRN   &kp PAUSE_BREAK  &kp KP_NUMLOCK  &kp C_VOL_UP
-&trans        &trans        &kp LG(LA(I))  &kp SCNSHT  &trans        &bt_sel     &f1_        &f5_             &f9_            &media
-&trans        &trans        &trans        &trans       &trans        &bt_clr     &kp SCNSHT  &kp LG(L)        &kp TSK_MGR     &kp C_VOL_DN
-                            &trans        &trans       &trans        &trans      &output     &trans
+&trans   &trans   &mt LG(D) D   &trans   &trans           &trans   &trans   &trans   &trans   &trans
+&trans   &trans   &trans   &lt 6 T   &trans               &trans   &lt 7 N   &trans   &trans   &trans
+&trans   &trans   &trans   &trans   &trans                &trans   &trans   &trans   &trans   &trans
+                        &none   &trans   &mt LCTRL ENTER                  &trans   &trans   &none
             >;
         };
 
         symbol_layer {
             label = "SYM";
             bindings = <
-&kp SQT       &kp LA(N3)  &kp BACKSLASH          &kp SLASH        &kp PIPE2         &kp AT_SIGN     &kp DOUBLE_QUOTES  &kp LEFT_BRACKET                 &kp RIGHT_BRACKET                  &kp PIPE
-&kp ASTERISK  &kp EQUAL  &kp PLUS              &kp EXCLAMATION  &kp NON_US_BACKSLASH  &kp MINUS       &kp QUESTION       &mt LEFT_BRACE LEFT_PARENTHESIS  &mt RIGHT_BRACE RIGHT_PARENTHESIS  &kp AMPERSAND
-&kp SEMI      &kp CARET  &kp LBRC              &kp DOLLAR       &kp LA(NUMBER_2)  &kp UNDERSCORE  &kp COLON          &kp LESS_THAN                    &kp GREATER_THAN                   &kp PERCENT
-                         &trans                &trans           &trans            &trans          &trans             &trans
+&kp SQT   &kp GRAVE   &kp NON_US_HASH   &kp SLASH   &kp LS(NON_US_HASH)      &kp LS(SQT)   &kp LS(NUMBER_2)   &kp LEFT_BRACKET   &kp RIGHT_BRACKET   &kp LS(GRAVE)
+&kp LS(NUMBER_8)   &kp EQUAL   &kp LS(EQUAL)   &kp LS(NUMBER_1)   &kp NON_US_BACKSLASH      &kp MINUS   &kp LS(SLASH)   &mt RIGHT_PARENTHESIS LEFT_PARENTHESIS   &mt RIGHT_BRACE LEFT_BRACE   &kp LS(NUMBER_7)
+&kp SEMI   &kp LS(NUMBER_6)   &kp LS(NUMBER_3)   &kp LS(NUMBER_4)   &kp RA(NUMBER_4)      &kp LS(MINUS)   &kp LS(SEMI)   &kp LS(COMMA)   &kp LS(DOT)   &kp LS(NUMBER_5)
+                        &none   &trans   &trans            &trans   &trans   &none
             >;
         };
 
         navigation_layer {
             label = "NAV";
             bindings = <
-&kp INS  &kp LS(LC(TAB))  &kp LC(TAB)  &kp LG(LEFT_BRACKET)  &trans         &trans             &trans    &trans  &trans               &trans
-&kp TAB  &hx_left         &hx_right    &none                 &none          &mt LA(LEFT) LEFT  &kp DOWN  &kp UP  &mt LA(RIGHT) RIGHT  &trans
-&kp DEL  &kp LG(LS(TAB))  &kp LG(TAB)  &trans                &kp PG_DN      &trans             &trans    &trans  &trans               &trans
-                          &trans       &kp LC(LEFT_ARROW)    &kp LC(RIGHT)  &trans             &trans    &trans
+&none   &kp LA(LEFT_BRACKET)   &kp LA(RIGHT_BRACKET)   &mt LG(UP) LG(LEFT_BRACKET)   &none      &kp LG(EQUAL)   &kp LG(MINUS)   &none   &none   &none
+&kp F3   &kp LC(LEFT_BRACKET)   &kp LC(RIGHT_BRACKET)   &trans   &none                 &mt LA(LEFT) LEFT   &mt PG_DN DOWN   &mt PG_UP UP   &mt LA(RIGHT) RIGHT   &none
+&trans   &kp LC(GRAVE)   &kp LC(SLASH)   &mt LG(V) V   &none                   &kp LG(LA(LS(G)))   &kp LG(LA(LS(B)))   &kp LG(LA(LS(V)))   &none   &none
+                        &none   &kp LC(LEFT)   &kp LC(RIGHT)        &mkp LCLK   &mkp RCLK   &mkp MCLK
+            >;
+        };
+
+        edit_layer {
+            label = "EDT";
+            bindings = <
+&trans   &trans   &trans   &trans   &trans           &trans   &trans   &trans   &trans   &trans
+&trans   &trans   &trans   &trans   &trans           &mt LC(LEFT) LEFT   &mt PG_DN DOWN   &mt PG_UP UP   &mt LC(RIGHT) RIGHT   &trans
+&mt LC(LS(Z)) LC(Z)   &mt LC(X) X   &mt LC(C) C   &mt LC(V) V   &mt LGUI B        &trans   &trans   &trans   &trans   &trans
+                        &none   &kp BACKSPACE   &mt LCTRL ENTER      &trans   &trans   &none
+            >;
+        };
+
+        b3_layer {
+            label = "B3";
+            bindings = <
+&trans   &trans   &trans   &trans   &trans           &trans   &trans   &trans   &trans   &trans
+&kp F3   &trans   &trans   &trans   &trans           &mt RA(LEFT) LEFT   &mt PG_DN DOWN   &mt PG_UP UP   &mt RA(RIGHT) RIGHT   &trans
+&trans   &trans   &kp LA(TAB)   &trans   &trans     &trans   &trans   &trans   &trans   &trans
+                        &none   &kp LG(NUMBER_0)   &kp LG(NUMBER_1)    &trans   &trans   &none
+            >;
+        };
+
+        number_layer {
+            label = "NUM";
+            bindings = <
+&kp COMMA   &kp N1   &kp N2   &kp N3   &kp SLASH        &none   &none   &kp BACKSLASH   &kp LEFT_PARENTHESIS   &kp RIGHT_PARENTHESIS
+&kp SEMI   &kp N4   &kp N5   &kp N6   &kp DOT           &none   &trans   &kp PLUS   &kp ASTERISK   &kp MINUS
+&mt LCTRL MINUS   &mt LALT N7   &kp N8   &kp N9   &kp N0   &trans   &none   &kp DOLLAR   &kp LA(NUMBER_2)   &kp EQUAL
+                        &none   &trans   &mt LGUI ENTER      &mt LA(BACKSPACE) BACKSPACE   &kp SPACE   &none
+            >;
+        };
+
+        settings_layer {
+            label = "SET";
+            bindings = <
+&none   &none   &kp C_VOL_DN   &kp C_VOL_UP   &kp C_MUTE      &bt_sel   &bt_clr   &output   &none   &none
+&kp C_BRI_UP   &trans   &trans   &trans   &kp F3              &none   &to 0   &to 1   &to 2   &none
+&kp C_BRI_DN   &none   &none   &none   &none                 &none   &none   &none   &none   &none
+                        &none   &trans   &trans            &trans   &trans   &none
+            >;
+        };
+
+        gaming_layer {
+            label = "GAM";
+            bindings = <
+&kp T   &kp Q   &kp W   &kp E   &kp R            &trans   &trans   &trans   &trans   &trans
+&kp G   &kp A   &kp S   &kp D   &kp F            &trans   &to 0   &to 1   &trans   &trans
+&kp Z   &trans   &trans   &trans   &kp B         &trans   &trans   &trans   &trans   &trans
+                        &kp ESCAPE   &kp SPACE   &kp LSHIFT      &trans   &trans   &none
             >;
         };
     };
 
-    /*                KEY POSITIONS
-
+    /* KEY POSITIONS
       ╭────────────────────╮ ╭────────────────────╮
       │  0   1   2   3   4 │ │  5   6   7   8   9 │
       │ 10  11  12  13  14 │ │ 15  16  17  18  19 │
@@ -83,247 +146,50 @@
     combos {
         compatible = "zmk,combos";
 
-        #define COMBO(NAME, BINDINGS, KEYPOS, TIMEOUT, LAYERS) \
+        #define COMBO(NAME, BINDINGS, KEYPOS, LAYERS) \
             combo_##NAME { \
-                timeout-ms = <TIMEOUT>; \
+                timeout-ms = <25>; \
                 bindings = <BINDINGS>; \
                 key-positions = <KEYPOS>; \
                 layers = <LAYERS>; \
                 slow-release; \
             };
 
-        #define DEFAULT_TIME 64
-        #define LONG_TIME    128
-
-        #define ALL_LAYERS     BAS GA1 GA2 GA3 NUM FUN SYM NAV NUM NAV
-        #define DEFAULT_LAYERS BAS     GA2 GA3 NUM FUN SYM NAV NUM NAV
-        #define NONBASE_LAYERS         GA2 GA3 NUM FUN SYM NAV NUM NAV
-
-        COMBO(l_bail    , &bail     , 30 31, DEFAULT_TIME, DEFAULT_LAYERS)
-        COMBO(r_bail    , &bail     , 34 35, DEFAULT_TIME, DEFAULT_LAYERS)
-        COMBO(tab       , &kp TAB   , 13 31, DEFAULT_TIME, DEFAULT_LAYERS)
-        COMBO(del       , &kp DEL   , 16 34, DEFAULT_TIME, DEFAULT_LAYERS)
-        COMBO(caps_word , &caps_word, 31 34, DEFAULT_TIME, DEFAULT_LAYERS)
-
-        COMBO(l_sk_ctrl , &sk LCTRL , 13 23, DEFAULT_TIME, DEFAULT_LAYERS)
-        COMBO(l_sk_shift, &sk LSHIFT, 12 22, DEFAULT_TIME, DEFAULT_LAYERS)
-        COMBO(l_sk_alt  , &sk LALT  , 11 21, DEFAULT_TIME, DEFAULT_LAYERS)
-        COMBO(l_win     , &kp LWIN  , 10 20, DEFAULT_TIME, DEFAULT_LAYERS)
-
-        COMBO(r_sk_ctrl , &sk LCTRL , 16 26, DEFAULT_TIME, DEFAULT_LAYERS)
-        COMBO(r_sk_shift, &sk RSHIFT, 17 27, DEFAULT_TIME, DEFAULT_LAYERS)
-        COMBO(r_sk_alt  , &sk RALT  , 18 28, DEFAULT_TIME, DEFAULT_LAYERS)
-        COMBO(r_win     , &kp LWIN  , 19 29, DEFAULT_TIME, DEFAULT_LAYERS)
-
-        COMBO(num_bspc  , &kp BSPC  , 6  16, DEFAULT_TIME, NUM           )
-        COMBO(num_comma , &kp COMMA , 7  17, DEFAULT_TIME, NUM           )
-        COMBO(num_space , &kp SPACE , 8  18, DEFAULT_TIME, NUM           )
-};
-
-behaviors {
-    bt_sel: tap_dance_bluetooth_select {
-        compatible = "zmk,behavior-tap-dance";
-        label = "BLUETOOTH_SELECT";
-        #binding-cells = <0>;
-        tapping-term-ms = <256>;
-        bindings = <&bt BT_SEL 0>, <&bt BT_SEL 1>, <&bt BT_SEL 2>;
+        // Longest combos must come first (prefix rule).
+        COMBO(ctrl_space,        &kp LC(SPACE),            1 2 3,     BAS)   // W + D + F
+        COMBO(spotlight,         &kp LG(SPACE),            2 3,       BAS)   // D + F
+        COMBO(cmd_opt_ctl_shf_h, &kp LG(LA(LC(LS(H)))),    1 2,       BAS)   // W + D
+        COMBO(cmd_opt_i,         &kp LG(LA(I)),            11 12,     BAS)   // S + E
+        COMBO(cmd_shift_s,       &kp LG(LS(S)),            13 12,     BAS)   // T + E
+        COMBO(tab,               &kp TAB,                  13 14,     BAS)   // T + G
+        COMBO(paste_nofmt,       &kp LG(LS(V)),            17 18,     BAS)   // I + O
     };
 
-    bt_clr: tap_dance_bluetooth_clear {
-        compatible = "zmk,behavior-tap-dance";
-        label = "BLUETOOTH_CLEAR";
-        #binding-cells = <0>;
-        tapping-term-ms = <256>;
-        bindings = <&trans>, <&bt BT_CLR>;
+    behaviors {
+        bt_sel: tap_dance_bluetooth_select {
+            compatible = "zmk,behavior-tap-dance";
+            label = "BLUETOOTH_SELECT";
+            #binding-cells = <0>;
+            tapping-term-ms = <256>;
+            bindings = <&bt BT_SEL 0>, <&bt BT_SEL 1>, <&bt BT_SEL 2>;
+        };
+
+        bt_clr: tap_dance_bluetooth_clear {
+            compatible = "zmk,behavior-tap-dance";
+            label = "BLUETOOTH_CLEAR";
+            #binding-cells = <0>;
+            tapping-term-ms = <256>;
+            bindings = <&trans>, <&bt BT_CLR>;
+        };
+
+        output: tap_output {
+            compatible = "zmk,behavior-tap-dance";
+            label = "TAP_DANCE_OUTPUT";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+            bindings = <&out OUT_USB>, <&out OUT_BLE>;
+        };
     };
-
-    tg_game: tg_game {
-        compatible = "zmk,behavior-tap-dance";
-        label = "TOGGLE_GAME";
-        #binding-cells = <0>;
-        tapping-term-ms = <512>;
-        bindings = <&to 0>, <&to 0>;
-    };
-
-    n0_: tap_dance_n0_ {
-        compatible = "zmk,behavior-tap-dance";
-        label = "TAP_DANCE_N0_N9";
-        #binding-cells = <0>;
-        tapping-term-ms = <512>;
-        bindings =
-            <&kp N0>,
-            <&kp N1>,
-            <&kp N2>,
-            <&kp N3>,
-            <&kp N4>,
-            <&kp N5>,
-            <&kp N6>,
-            <&kp N7>,
-            <&kp N8>,
-            <&kp N9>;
-    };
-
-    f1_: tap_dance_f1_ {
-        compatible = "zmk,behavior-tap-dance";
-        label = "TAP_DANCE_F1_F24";
-        #binding-cells = <0>;
-        tapping-term-ms = <512>;
-        bindings =
-            <&kp F1>,
-            <&kp F2>,
-            <&kp F3>,
-            <&kp F4>,
-            <&kp F5>,
-            <&kp F6>,
-            <&kp F7>,
-            <&kp F8>,
-            <&kp F9>,
-            <&kp F10>,
-            <&kp F11>,
-            <&kp F12>,
-            <&kp F13>,
-            <&kp F14>,
-            <&kp F15>,
-            <&kp F16>,
-            <&kp F17>,
-            <&kp F18>,
-            <&kp F19>,
-            <&kp F20>,
-            <&kp F22>,
-            <&kp F23>,
-            <&kp F24>;
-    };
-
-    f5_: tap_dance_f5_ {
-        compatible = "zmk,behavior-tap-dance";
-        label = "TAP_DANCE_F5_F24";
-        #binding-cells = <0>;
-        tapping-term-ms = <300>;
-        bindings =
-            <&kp F5>,
-            <&kp F6>,
-            <&kp F7>,
-            <&kp F8>,
-            <&kp F9>,
-            <&kp F10>,
-            <&kp F11>,
-            <&kp F12>,
-            <&kp F13>,
-            <&kp F14>,
-            <&kp F15>,
-            <&kp F16>,
-            <&kp F17>,
-            <&kp F18>,
-            <&kp F19>,
-            <&kp F20>,
-            <&kp F22>,
-            <&kp F23>,
-            <&kp F24>;
-    };
-
-    f9_: tap_dance_f9_ {
-        compatible = "zmk,behavior-tap-dance";
-        label = "TAP_DANCE_F9_F24";
-        #binding-cells = <0>;
-        tapping-term-ms = <300>;
-        bindings =
-            <&kp F9>,
-            <&kp F10>,
-            <&kp F11>,
-            <&kp F12>,
-            <&kp F13>,
-            <&kp F14>,
-            <&kp F15>,
-            <&kp F16>,
-            <&kp F17>,
-            <&kp F18>,
-            <&kp F19>,
-            <&kp F20>,
-            <&kp F22>,
-            <&kp F23>,
-            <&kp F24>;
-    };
-
-    media: tap_dance_media {
-        compatible = "zmk,behavior-tap-dance";
-        label = "TAP_DANCE_MEDIA";
-        #binding-cells = <0>;
-        tapping-term-ms = <300>;
-        bindings = <&kp C_PP>, <&kp C_NEXT>, <&kp C_PREV>;
-    };
-
-    output: tap_output {
-        compatible = "zmk,behavior-tap-dance";
-        label = "TAP_DANCE_OUTPUT";
-        #binding-cells = <0>;
-        tapping-term-ms = <300>;
-        bindings = <&out OUT_USB>, <&out OUT_BLE>;
-    };
-
-    esc_tab: mod_morph_esc_tab {
-        compatible = "zmk,behavior-mod-morph";
-        label = "ESC_TAB";
-        #binding-cells = <0>;
-        bindings = <&kp ESC>, <&kp TAB>;
-
-        mods = <(MOD_LALT|MOD_RALT)>;
-        keep-mods = <(MOD_LALT|MOD_RALT)>;
-    };
-
-    et_l: esc_tab_layer_x {
-        compatible = "zmk,behavior-hold-tap";
-        label = "ESC_TAB_LAYER";
-        #binding-cells = <2>;
-        flavor = "balanced";
-        tapping-term-ms = <250>;
-        bindings = <&mo>, <&esc_tab>;
-    };
-};
-
-macros {
-    // No way to cancel sticky keys so using F24 as a NOOP proxy
-    // Bailing out of any sticky keyboard state macro
-
-    bail: macro_bail {
-        label = "MACRO_BAIL";
-        compatible = "zmk,behavior-macro";
-        #binding-cells = <0>;
-        bindings = <&macro_tap>, <&kp F24 &to 0>;
-    };
-
-    noop: macro_noop {
-        label = "MACRO_NOOP";
-        compatible = "zmk,behavior-macro";
-        #binding-cells = <0>;
-        bindings = <&macro_tap>, <&kp F24>;
-    };
-
-    hx_left: hx_left {
-        compatible = "zmk,behavior-macro";
-        #binding-cells = <0>;
-        bindings = <&kp LEFT_BRACKET &kp LEFT_BRACKET>;
-        label = "HX_LEFT";
-    };
-
-    hx_right: hx_right {
-        compatible = "zmk,behavior-macro";
-        #binding-cells = <0>;
-        bindings = <&kp RIGHT_BRACKET &kp RIGHT_BRACKET>;
-        label = "HX_RIGHT";
-    };
-};
-
-};
-
-&sl {
-    release-after-ms = <800>;
-    no-sticky-after-hold-ms = <400>;
-};
-
-&sk {
-    release-after-ms = <500>;
-    no-sticky-after-hold-ms = <300>;
-    quick-release;
 };
 
 &lt {
@@ -331,16 +197,8 @@ macros {
     tapping-term-ms = <222>;
 };
 
-&caps_word { continue-list = <UNDERSCORE MINUS BSPC>; };
-
 &mt {
     flavor = "tap-preferred";
     tapping-term-ms = <200>;
     quick-tap-ms = <0>;
 };
-
-// Empty keymap
-// &trans &trans &trans &trans &trans /* */ &trans &trans &trans &trans &trans
-// &trans &trans &trans &trans &trans /* */ &trans &trans &trans &trans &trans
-// &trans &trans &trans &trans &trans /* */ &trans &trans &trans &trans &trans
-//               &trans &trans &trans /* */ &trans &trans &trans
